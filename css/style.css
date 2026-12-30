@@ -8667,3 +8667,23 @@ PROJECT 03 — MOBILE
         margin-top: 70px;
     }
 }
+
+
+/* Language switch */
+.language-toggle{
+    border:1px solid currentColor;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    padding:.55rem .65rem;
+    cursor:pointer;
+    line-height:1;
+    transition:opacity .2s ease, background .2s ease, color .2s ease;
+}
+.language-toggle:hover{opacity:.7}
+.language-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:900px){.language-toggle{margin-left:auto;margin-right:.75rem}}
+.nav-links a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1350px){.nav-links{gap:1rem}}
