@@ -3364,8 +3364,9 @@ if (
            MOMENT DE LA JOURNÉE
         ------------------------------------------------- */
 
+        const isFrench = document.documentElement.lang === "fr";
         let timeOfDay =
-            "Morning";
+            isFrench ? "Matin" : "Morning";
 
 
         if (
@@ -3373,7 +3374,7 @@ if (
         ) {
 
             timeOfDay =
-                "Dawn";
+                isFrench ? "Aube" : "Dawn";
 
         }
 
@@ -3382,7 +3383,7 @@ if (
         ) {
 
             timeOfDay =
-                "Dusk";
+                isFrench ? "Crépuscule" : "Dusk";
 
         }
 
@@ -3392,7 +3393,7 @@ if (
         ) {
 
             timeOfDay =
-                "Noon";
+                isFrench ? "Midi" : "Noon";
 
         }
 
@@ -3401,7 +3402,7 @@ if (
         ) {
 
             timeOfDay =
-                "Afternoon";
+                isFrench ? "Après-midi" : "Afternoon";
 
         }
 
@@ -3445,7 +3446,7 @@ if (
         ) {
 
             bladesStatusText.textContent =
-                "Fully retracted — maximum opening";
+                isFrench ? "Complètement rétractées — ouverture maximale" : "Fully retracted — maximum opening";
 
         }
 
@@ -3454,16 +3455,15 @@ if (
         ) {
 
             bladesStatusText.textContent =
-                "Partially deployed — " +
-                protection +
-                "% shading";
+                isFrench ? "Partiellement déployées — " + protection + "% d’ombrage" :
+                    "Partially deployed — " + protection + "% shading";
 
         }
 
         else {
 
             bladesStatusText.textContent =
-                "Fully deployed — maximum shading";
+                isFrench ? "Complètement déployées — ombrage maximal" : "Fully deployed — maximum shading";
 
         }
 
@@ -3584,4 +3584,26 @@ if (
 
     update();
 
+})();
+
+
+/* 15 — LANGUE : français par défaut, anglais dans data-en */
+(function(){
+    const button = document.getElementById("languageToggle");
+    const items = [...document.querySelectorAll("[data-en]")];
+    const french = items.map(el => el.innerHTML);
+    function apply(lang){
+        const en = lang === "en";
+        document.documentElement.lang = lang;
+        items.forEach((el, i) => el.innerHTML = en ? el.dataset.en : french[i]);
+        button.textContent = en ? "FR" : "EN";
+        button.setAttribute("aria-label", en ? "Passer en français" : "Switch to English");
+        document.title = "YANIS NENNOUCHE / " + (en ? "ARCHITECT" : "ARCHITECTE");
+        document.querySelectorAll('input[type="range"]').forEach(r => r.dispatchEvent(new Event("input")));
+        try { localStorage.setItem("portfolio-language", lang); } catch (e) {}
+    }
+    let saved = "fr";
+    try { saved = localStorage.getItem("portfolio-language") || "fr"; } catch (e) {}
+    button.addEventListener("click", () => apply(document.documentElement.lang === "fr" ? "en" : "fr"));
+    apply(saved);
 })();
