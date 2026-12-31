@@ -514,6 +514,10 @@ document.addEventListener(
             );
 
 
+        const balconProject = document.getElementById("balcon-project");
+        const aquaticProject = document.getElementById("aquatic-project");
+        const coveredProject = document.getElementById("covered-project");
+
         const academicBackFloating =
             document.getElementById(
                 "academicBackFloating"
@@ -542,7 +546,10 @@ document.addEventListener(
                 urbanProject,
 
             housing:
-                housingProject
+                housingProject,
+            balcon: balconProject,
+            aquatic: aquaticProject,
+            covered: coveredProject
 
         };
 
@@ -1739,7 +1746,10 @@ document.addEventListener(
 
             "urban-project",
 
-            "housing-project"
+            "housing-project",
+            "balcon-project",
+            "aquatic-project",
+            "covered-project"
 
         ];
 
@@ -3364,9 +3374,8 @@ if (
            MOMENT DE LA JOURNÉE
         ------------------------------------------------- */
 
-        const isFrench = document.documentElement.lang === "fr";
         let timeOfDay =
-            isFrench ? "Matin" : "Morning";
+            "Morning";
 
 
         if (
@@ -3374,7 +3383,7 @@ if (
         ) {
 
             timeOfDay =
-                isFrench ? "Aube" : "Dawn";
+                "Dawn";
 
         }
 
@@ -3383,7 +3392,7 @@ if (
         ) {
 
             timeOfDay =
-                isFrench ? "Crépuscule" : "Dusk";
+                "Dusk";
 
         }
 
@@ -3393,7 +3402,7 @@ if (
         ) {
 
             timeOfDay =
-                isFrench ? "Midi" : "Noon";
+                "Noon";
 
         }
 
@@ -3402,7 +3411,7 @@ if (
         ) {
 
             timeOfDay =
-                isFrench ? "Après-midi" : "Afternoon";
+                "Afternoon";
 
         }
 
@@ -3446,7 +3455,7 @@ if (
         ) {
 
             bladesStatusText.textContent =
-                isFrench ? "Complètement rétractées — ouverture maximale" : "Fully retracted — maximum opening";
+                "Fully retracted — maximum opening";
 
         }
 
@@ -3455,15 +3464,16 @@ if (
         ) {
 
             bladesStatusText.textContent =
-                isFrench ? "Partiellement déployées — " + protection + "% d’ombrage" :
-                    "Partially deployed — " + protection + "% shading";
+                "Partially deployed — " +
+                protection +
+                "% shading";
 
         }
 
         else {
 
             bladesStatusText.textContent =
-                isFrench ? "Complètement déployées — ombrage maximal" : "Fully deployed — maximum shading";
+                "Fully deployed — maximum shading";
 
         }
 
@@ -3587,23 +3597,12 @@ if (
 })();
 
 
-/* 15 — LANGUE : français par défaut, anglais dans data-en */
-(function(){
-    const button = document.getElementById("languageToggle");
-    const items = [...document.querySelectorAll("[data-en]")];
-    const french = items.map(el => el.innerHTML);
-    function apply(lang){
-        const en = lang === "en";
-        document.documentElement.lang = lang;
-        items.forEach((el, i) => el.innerHTML = en ? el.dataset.en : french[i]);
-        button.textContent = en ? "FR" : "EN";
-        button.setAttribute("aria-label", en ? "Passer en français" : "Switch to English");
-        document.title = "YANIS NENNOUCHE / " + (en ? "ARCHITECT" : "ARCHITECTE");
-        document.querySelectorAll('input[type="range"]').forEach(r => r.dispatchEvent(new Event("input")));
-        try { localStorage.setItem("portfolio-language", lang); } catch (e) {}
-    }
-    let saved = "fr";
-    try { saved = localStorage.getItem("portfolio-language") || "fr"; } catch (e) {}
-    button.addEventListener("click", () => apply(document.documentElement.lang === "fr" ? "en" : "fr"));
-    apply(saved);
-})();
+/* Emplacements photo : affiche le chemin attendu tant que l'image manque */
+document.querySelectorAll("img[data-slot]").forEach(img => {
+    const mark = () => {
+        img.parentElement.classList.add("slot-empty");
+        img.parentElement.dataset.slot = img.getAttribute("src");
+    };
+    img.addEventListener("error", mark);
+    if (img.complete && img.getAttribute("src") && !img.naturalWidth) mark();
+});
