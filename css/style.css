@@ -8691,3 +8691,6 @@ PROJECT 03 — MOBILE
     transition: opacity .2s ease, background .2s ease;
 }
 .language-toggle:hover { opacity: .65; }
+
+/* Sans JavaScript, le contenu reste visible */
+html:not(.js) .reveal{opacity:1;transform:none;}
