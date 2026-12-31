@@ -3609,142 +3609,64 @@ document.querySelectorAll("img[data-slot]").forEach(img => {
 });
 
 /* =========================================================
-   ENGLISH / FRENCH LANGUAGE SWITCH
+   TRADUCTION DE TOUT LE SITE (Google Translate)
 ========================================================= */
 
 (() => {
     const toggle = document.getElementById("languageToggle");
     if (!toggle) return;
-    const translations = {
-        "Home": "Accueil", "About": "À propos",
-        "Academical Works": "Projets académiques", "Academical works": "Projets académiques",
-        "Research": "Recherche", "Professional Work": "Expérience professionnelle",
-        "Contact": "Contact", "BACK TO PROJECTS": "RETOUR AUX PROJETS",
-        "Open CV ↗": "Ouvrir le CV ↗", "Selected academic works": "Sélection de projets académiques",
-        "Sports Facility": "Équipement sportif", "Public Space / L1 Project": "Espace public / Projet de L1",
-        "Birkhadem Aquatic Center": "Centre aquatique de Birkhadem",
-        "Covered Public Space": "Espace public couvert",
-        "The project": "Le projet", "Project overview": "Présentation du projet",
-        "About me": "À propos de moi", "View project": "Voir le projet",
-        "Learn more": "En savoir plus", "Read more": "Lire la suite",
-        "Download CV": "Télécharger le CV", "Back to top": "Retour en haut",
-        "Next project": "Projet suivant", "Previous project": "Projet précédent",
-        "Close": "Fermer", "Open": "Ouvrir", "Menu": "Menu",
-        "Environmental Architecture": "Architecture environnementale",
-        "Computational Design": "Conception computationnelle",
-        "Master of Architecture": "Master en architecture",
-        "Selected projects": "Projets sélectionnés",
-        "Professional experience": "Expérience professionnelle",
-        "Academic works": "Projets académiques",
-        "Research and experimentation": "Recherche et expérimentation",
-        "Back to projects": "Retour aux projets",
-        "Continue exploring": "Continuer la visite",
-        "Contact me": "Me contacter", "All rights reserved": "Tous droits réservés"
+    const KEY = "portfolio-language";
+    const french = localStorage.getItem(KEY) === "fr";
+
+    toggle.classList.add("notranslate");
+    toggle.textContent = french ? "EN" : "FR";
+    toggle.setAttribute("aria-label", french ? "Switch to English" : "Passer en français");
+    document.querySelectorAll(".logo, .hero-title").forEach(el => el.classList.add("notranslate"));
+
+    const clearCookie = () => {
+        const past = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        document.cookie = past;
+        if (location.hostname) document.cookie = past + "; domain=." + location.hostname;
     };
-    Object.assign(translations, {
-    "Profile": "Profil",
-    "computation.": "le calcul.",
-    "through": "par",
-    "Architect": "Architecte",
-    "Architecture through computation. Exploring the relationship between architecture, environmental performance, geometry and digital design.": "L’architecture par le calcul. Une exploration des liens entre architecture, performance environnementale, géométrie et conception numérique.",
-    "My work focuses on architectural systems, parametric design, environmental strategies and the use of computational tools as part of the design process.": "Mon travail porte sur les systèmes architecturaux, la conception paramétrique, les stratégies environnementales et les outils computationnels au cœur du projet.",
-    "Location": "Lieu",
-    "Education": "Formation",
-    "M.Arch / Environment & Technology": "M.Arch / Environnement et technologie",
-    "Scroll to explore": "Faites défiler pour explorer",
-    "ALGIERS, ALGERIA": "ALGER, ALGÉRIE",
-    "ALGIERS — 2026": "ALGER — 2026",
-    "Architectural design, computational thinking and environmental performance are at the core of my approach.": "La conception architecturale, la pensée computationnelle et la performance environnementale sont au cœur de ma démarche.",
-    "I am an architect interested in the intersection between architectural design, environmental performance and computational methods.": "Architecte, je m’intéresse au croisement entre conception architecturale, performance environnementale et méthodes computationnelles.",
-    "My approach considers digital tools not only as representation tools, but as part of the design process itself — generating geometry, testing performance and developing architectural systems.": "Pour moi, les outils numériques ne servent pas seulement à représenter : ils font partie de la conception — générer la géométrie, tester les performances et développer des systèmes architecturaux.",
-    "I am particularly interested in biomimicry, parametric design, environmental simulation, computational geometry and generative approaches to architecture.": "Je m’intéresse particulièrement au biomimétisme, à la conception paramétrique, à la simulation environnementale, à la géométrie computationnelle et aux approches génératives.",
-    "Master of Architecture — Environment & Technology": "Master en architecture — Environnement et technologie",
-    "University of Algiers 1": "Université d’Alger 1",
-    "Graduation": "Diplôme",
-    "Based": "Basé à",
-    "Algiers, Algeria": "Alger, Algérie",
-    "Focus": "Spécialité",
-    "Architecture / Computational Design / Environmental Design": "Architecture / Conception computationnelle / Design environnemental",
-    "Tools & Skills": "Outils et compétences",
-    "Parametric Design": "Conception paramétrique",
-    "Environmental Simulation": "Simulation environnementale",
-    "Projects": "Projets",
-    "A selection of architectural projects developed through academic and graduation work. The portfolio focuses on design process, architectural expression, environmental thinking and computational methods.": "Une sélection de projets issus de mon parcours universitaire et de mon projet de fin d’études, centrée sur le processus de conception, l’expression architecturale, la réflexion environnementale et les méthodes computationnelles.",
-    "01 / GRADUATION PROJECT": "01 / PROJET DE FIN D’ÉTUDES",
-    "Biomimicry / Computational Design": "Biomimétisme / Conception computationnelle",
-    "02 / MASTER 2 URBAN PROJECT": "02 / PROJET URBAIN DE MASTER 2",
-    "Urban Design": "Design urbain",
-    "03 / MASTER 1 PROJECT": "03 / PROJET DE MASTER 1",
-    "04 / THIRD YEAR ARCHITECTURAL PROJECT": "04 / PROJET D’ARCHITECTURE DE 3e ANNÉE",
-    "Between Sky and Sea": "Entre ciel et mer",
-    "Urban Project": "Projet urbain",
-    "05 / SECOND YEAR ARCHITECTURAL PROJECT": "05 / PROJET D’ARCHITECTURE DE 2e ANNÉE",
-    "Individual Housing": "Habitat individuel",
-    "Residential / L2 Project": "Résidentiel / Projet de L2",
-    "06 / FIRST YEAR ARCHITECTURAL PROJECT": "06 / PROJET D’ARCHITECTURE DE 1re ANNÉE",
-    "PROJECT / 01": "PROJET / 01",
-    "A graduation project proposing the redevelopment of the zoo area of Jardin d'Essai du Hamma in Algiers.": "Un projet de fin d’études proposant le réaménagement de la zone du zoo du Jardin d’Essai du Hamma, à Alger.",
-    "Inspired by the geometry of a snail shell, the project explores architecture as an ecosystem where geometry, climate, material and living systems interact.": "Inspiré de la géométrie d’une coquille d’escargot, le projet explore l’architecture comme un écosystème où interagissent géométrie, climat, matière et vivant.",
-    "Part of the": "S’inscrit dans la stratégie urbaine",
-    "urban strategy.": ".",
-    "Area": "Surface",
-    "1.2 hectares": "1,2 hectare",
-    "Public / Cultural": "Public / Culturel",
-    "Approach": "Approche",
-    "Biomimicry / Environment / Computational Design": "Biomimétisme / Environnement / Conception computationnelle",
-    "The architectural concept is derived from the spiral geometry of a snail shell. The shell becomes both a formal and environmental strategy, generating a continuous circulation sequence while creating controlled climatic conditions for the tropical ecosystem.": "Le concept découle de la géométrie spirale d’une coquille d’escargot. Elle devient une stratégie à la fois formelle et environnementale : un parcours continu et un climat maîtrisé pour l’écosystème tropical.",
-    "Genesis": "Genèse",
-    "Starting from the bio-inspired spiral geometry of a natural shell, the design extracts a guiding curvature and merges it with a radial dome grid to generate a refined, parametric structure optimized for the tropical ecosystem.": "À partir de la spirale d’une coquille naturelle, la conception extrait une courbe directrice et la fusionne avec une trame radiale de dôme pour obtenir une structure paramétrique optimisée pour l’écosystème tropical.",
-    "Concept development": "Développement du concept",
-    "Plans": "Plans",
-    "Site / Site & Ground Floor Plan / Spatial organisation": "Site / Plan de masse et rez-de-chaussée / Organisation spatiale",
-    "03.01 / Site Plan": "03.01 / Plan de situation",
-    "Site Plan": "Plan de situation",
-    "03.02 / Site & Ground Floor Plan": "03.02 / Plan de masse et rez-de-chaussée",
-    "Site & Ground Floor Plan": "Plan de masse et rez-de-chaussée",
-    "03.03 / Basement Floor Plan": "03.03 / Plan du sous-sol",
-    "Basement Floor Plan": "Plan du sous-sol",
-    "03.04 / Main Floor Plan": "03.04 / Plan de l’étage principal",
-    "Main Floor Plan": "Plan de l’étage principal",
-    "03.05 / Foundation Plan": "03.05 / Plan de fondation",
-    "Foundation Plan": "Plan de fondation",
-    "Sections": "Coupes",
-    "04.01 / Longitudinal section": "04.01 / Coupe longitudinale",
-    "04.02 / Transversal section": "04.02 / Coupe transversale",
-    "04.03 / Architectural section": "04.03 / Coupe architecturale",
-    "Facades": "Façades",
-    "05.01 / Architectural elevation": "05.01 / Élévation architecturale",
-    "Architectural sections & elevation": "Coupes et élévation architecturales",
-    "Drawing studies": "Études graphiques",
-    "06.01 / Architectural perspective": "06.01 / Perspective architecturale",
-    "06 / SPATIAL EXPERIENCE": "06 / EXPÉRIENCE SPATIALE",
-    "Architectural perspective illustrating the spatial atmosphere and relationship between the interior environment and the architectural envelope.": "Perspective illustrant l’ambiance spatiale et la relation entre l’environnement intérieur et l’enveloppe architecturale.",
-    "Architectural perspective": "Perspective architecturale",
-    "Materials": "Matériaux"
-});
-    const originals = new WeakMap();
-    let language = localStorage.getItem("portfolio-language") === "fr" ? "fr" : "en";
-    function applyLanguage(nextLanguage) {
-        language = nextLanguage;
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        const nodes = [];
-        while (walker.nextNode()) nodes.push(walker.currentNode);
-        for (const node of nodes) {
-            const parent = node.parentElement;
-            if (!parent || parent.closest("script, style, svg, .language-toggle")) continue;
-            if (!originals.has(node)) originals.set(node, node.nodeValue);
-            const original = originals.get(node);
-            const trimmed = original.trim();
-            const key = trimmed.replace(/\s+/g, " ");
-            if (!trimmed) continue;
-            const translated = translations[key];
-            node.nodeValue = language === "fr" && translated ? original.replace(trimmed, translated) : original;
-        }
-        document.documentElement.lang = language;
-        toggle.textContent = language === "en" ? "FR" : "EN";
-        toggle.setAttribute("aria-label", language === "en" ? "Passer en français" : "Switch to English");
-        localStorage.setItem("portfolio-language", language);
+
+    function translatePage() {
+        const style = document.createElement("style");
+        style.textContent = ".goog-te-banner-frame, .skiptranslate iframe, #googleTranslate { display: none !important; } body { top: 0 !important; }";
+        document.head.appendChild(style);
+
+        const box = document.createElement("div");
+        box.id = "googleTranslate";
+        document.body.appendChild(box);
+
+        window.startTranslate = () => {
+            new google.translate.TranslateElement(
+                { pageLanguage: "en", includedLanguages: "fr", autoDisplay: false },
+                "googleTranslate"
+            );
+            let tries = 0;
+            const timer = setInterval(() => {
+                const combo = box.querySelector(".goog-te-combo");
+                if (combo && combo.options.length) {
+                    combo.value = "fr";
+                    combo.dispatchEvent(new Event("change"));
+                    clearInterval(timer);
+                } else if (++tries > 50) {
+                    clearInterval(timer);
+                }
+            }, 200);
+        };
+
+        const script = document.createElement("script");
+        script.src = "https://translate.google.com/translate_a/element.js?cb=startTranslate";
+        document.body.appendChild(script);
     }
-    toggle.addEventListener("click", () => applyLanguage(language === "en" ? "fr" : "en"));
-    applyLanguage(language);
+
+    toggle.addEventListener("click", () => {
+        localStorage.setItem(KEY, french ? "en" : "fr");
+        clearCookie();
+        location.reload();
+    });
+
+    if (french) translatePage();
+    else clearCookie();
 })();
