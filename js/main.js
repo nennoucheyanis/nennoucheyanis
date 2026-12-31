@@ -3606,3 +3606,62 @@ document.querySelectorAll("img[data-slot]").forEach(img => {
     img.addEventListener("error", mark);
     if (img.complete && img.getAttribute("src") && !img.naturalWidth) mark();
 });
+
+/* =========================================================
+   ENGLISH / FRENCH LANGUAGE SWITCH
+========================================================= */
+
+(() => {
+    const toggle = document.getElementById("languageToggle");
+    if (!toggle) return;
+    const translations = {
+        "Home": "Accueil", "About": "À propos",
+        "Academical Works": "Projets académiques", "Academical works": "Projets académiques",
+        "Research": "Recherche", "Professional Work": "Expérience professionnelle",
+        "Contact": "Contact", "BACK TO PROJECTS": "RETOUR AUX PROJETS",
+        "Open CV ↗": "Ouvrir le CV ↗", "Selected academic works": "Sélection de projets académiques",
+        "Sports Facility": "Équipement sportif", "Public Space / L1 Project": "Espace public / Projet de L1",
+        "Birkhadem Aquatic Center": "Centre aquatique de Birkhadem",
+        "Covered Public Space": "Espace public couvert",
+        "The project": "Le projet", "Project overview": "Présentation du projet",
+        "About me": "À propos de moi", "View project": "Voir le projet",
+        "Learn more": "En savoir plus", "Read more": "Lire la suite",
+        "Download CV": "Télécharger le CV", "Back to top": "Retour en haut",
+        "Next project": "Projet suivant", "Previous project": "Projet précédent",
+        "Close": "Fermer", "Open": "Ouvrir", "Menu": "Menu",
+        "Environmental Architecture": "Architecture environnementale",
+        "Computational Design": "Conception computationnelle",
+        "Master of Architecture": "Master en architecture",
+        "Selected projects": "Projets sélectionnés",
+        "Professional experience": "Expérience professionnelle",
+        "Academic works": "Projets académiques",
+        "Research and experimentation": "Recherche et expérimentation",
+        "Back to projects": "Retour aux projets",
+        "Continue exploring": "Continuer la visite",
+        "Contact me": "Me contacter", "All rights reserved": "Tous droits réservés"
+    };
+    const originals = new WeakMap();
+    let language = localStorage.getItem("portfolio-language") === "fr" ? "fr" : "en";
+    function applyLanguage(nextLanguage) {
+        language = nextLanguage;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+            const parent = node.parentElement;
+            if (!parent || parent.closest("script, style, svg, .language-toggle")) continue;
+            if (!originals.has(node)) originals.set(node, node.nodeValue);
+            const original = originals.get(node);
+            const trimmed = original.trim();
+            if (!trimmed) continue;
+            const translated = translations[trimmed];
+            node.nodeValue = language === "fr" && translated ? original.replace(trimmed, translated) : original;
+        }
+        document.documentElement.lang = language;
+        toggle.textContent = language === "en" ? "FR" : "EN";
+        toggle.setAttribute("aria-label", language === "en" ? "Passer en français" : "Switch to English");
+        localStorage.setItem("portfolio-language", language);
+    }
+    toggle.addEventListener("click", () => applyLanguage(language === "en" ? "fr" : "en"));
+    applyLanguage(language);
+})();
